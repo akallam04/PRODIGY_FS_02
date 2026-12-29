@@ -7,7 +7,7 @@ export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '', role: 'user' });
+  const [form, setForm] = useState({ name: '', email: '', password: '', confirm: '' });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
@@ -35,7 +35,7 @@ export default function Register() {
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setLoading(true);
     try {
-      await register(form.name.trim(), form.email.trim(), form.password, form.role);
+      await register(form.name.trim(), form.email.trim(), form.password);
       toast.success('Account created successfully!');
       navigate('/employees');
     } catch (err) {
@@ -110,20 +110,6 @@ export default function Register() {
               autoComplete="new-password"
             />
             {errors.confirm && <span className="form-error">{errors.confirm}</span>}
-          </div>
-
-          <div className="form-group">
-            <label className="form-label" htmlFor="role">Role</label>
-            <select
-              id="role"
-              name="role"
-              className="form-select"
-              value={form.role}
-              onChange={handleChange}
-            >
-              <option value="user">User</option>
-              <option value="admin">Admin</option>
-            </select>
           </div>
 
           <button type="submit" className="btn btn-primary auth-submit-btn" disabled={loading}

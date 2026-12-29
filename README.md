@@ -151,7 +151,7 @@ PRODIGY_FS_02/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/akallam3/PRODIGY_FS_02.git
+git clone https://github.com/akallam04/PRODIGY_FS_02.git
 cd PRODIGY_FS_02
 ```
 
@@ -160,7 +160,7 @@ cd PRODIGY_FS_02
 ```bash
 cd employee-crud-app
 cp .env.example .env
-# Edit .env and fill in your MONGO_URI and JWT_SECRET
+# Edit .env and fill in MONGO_URI, JWT_SECRET, SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD
 ```
 
 ### 3. Install backend dependencies
@@ -169,13 +169,13 @@ cp .env.example .env
 npm install
 ```
 
-### 4. Seed the default admin user
+### 4. Create the first admin
 
 ```bash
 npm run seed
 ```
 
-This creates an admin account using `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` from your `.env` file (defaults: `admin@example.com` / `Admin@1234`). It will not overwrite an existing admin. **Change these credentials after your first login.**
+This creates the first admin from `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in your `.env` file. If an admin already exists, it does nothing. Accounts made on the sign-up page are always normal users.
 
 ### 5. Start the backend
 
@@ -210,7 +210,7 @@ Create `employee-crud-app/.env` based on `.env.example`:
 | `JWT_SECRET`         | Secret key for signing JWTs             | `a-long-random-string`     |
 | `JWT_EXPIRE`         | Token expiry duration                    | `30d`                      |
 | `SEED_ADMIN_EMAIL`   | Email for the seeded admin account       | `admin@example.com`        |
-| `SEED_ADMIN_PASSWORD`| Password for the seeded admin account    | `Admin@1234`               |
+| `SEED_ADMIN_PASSWORD`| Password for the seeded admin account    | `a-strong-password`        |
 
 ---
 
@@ -220,7 +220,7 @@ Create `employee-crud-app/.env` based on `.env.example`:
 
 | Method | Endpoint            | Access  | Description                                          |
 |--------|---------------------|---------|------------------------------------------------------|
-| POST   | `/api/auth/register`| Public  | Register a new user. Body: `{ name, email, password, role }`. Returns user object + JWT. |
+| POST   | `/api/auth/register`| Public  | Register a new user. Body: `{ name, email, password }`. New accounts are always normal users. Returns user object + JWT. |
 | POST   | `/api/auth/login`   | Public  | Log in. Body: `{ email, password }`. Returns user object + JWT. |
 | GET    | `/api/auth/me`      | Private | Returns the currently authenticated user.            |
 

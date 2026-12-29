@@ -1,25 +1,21 @@
 const path = require('path');
-const dotenv = require('dotenv');
-dotenv.config({ path: path.join(__dirname, '../.env') });
+require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
 const mongoose = require('mongoose');
 const User = require('../models/User');
 
 const seed = async () => {
-  await mongoose.connect(process.env.MONGO_URI);
+  const { MONGO_URI, SEED_ADMIN_EMAIL: email, SEED_ADMIN_PASSWORD: password } = process.env;
+  if (!email || !password) throw new Error('Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD in .env first');
 
-  const email = process.env.SEED_ADMIN_EMAIL || 'admin@example.com';
-  const password = process.env.SEED_ADMIN_PASSWORD || 'Admin@1234';
-
-  const existing = await User.findOne({ role: 'admin' });
-  if (existing) {
-    console.log('Admin user already exists. Skipping seed.');
-    process.exit(0);
+  await mongoose.connect(MONGO_URI);
+  if (await User.exists({ role: 'admin' })) {
+    console.log('An admin already exists, nothing to do.');
+  } else {
+    await User.create({ name: 'Admin', email, password, role: 'admin' });
+    console.log(`Admin created: ${email}`);
   }
-
-  await User.create({ name: 'Admin', email, password, role: 'admin' });
-  console.log(`Admin user created: ${email}`);
-  process.exit(0);
+  await mongoose.disconnect();
 };
 
 seed().catch((err) => {
